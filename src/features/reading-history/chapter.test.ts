@@ -12,8 +12,15 @@ describe('workIdFromHref', () => {
       '/works/bTo0Njg5-ba-jian-jiu-yi-ci-4681',
     ],
     ['../b?x=1#y', '/manga/b'],
+    ['/manga/a//', '/manga/a'],
+    ['/manga//a///', '/manga//a'],
   ])('%s → %s', (href, id) => {
     expect(workIdFromHref(href, BASE)).toBe(id);
+  });
+
+  test('takes linear time on a long run of slashes inside the path', () => {
+    const path = `/manga${'/'.repeat(100_000)}a`;
+    expect(workIdFromHref(`${path}/`, BASE)).toBe(path);
   });
 
   test('the same work on another domain has the same id', () => {
@@ -36,6 +43,7 @@ describe('isSameChapter', () => {
     ['https://bzmh.org/manga/a/1', 'https://m.baozimh.one/manga/a/1'],
     ['https://bzmh.org/manga/a/1/', 'https://bzmh.org/manga/a/1'],
     ['https://bzmh.org/manga/a/1', 'https://bzmh.org/manga/a/1#top'],
+    ['https://bzmh.org/manga/a/1//?page=2', 'https://bzmh.org/manga/a/1?page=2'],
   ])('%s is %s', (a, b) => {
     expect(isSameChapter(a, b)).toBe(true);
   });
@@ -43,6 +51,8 @@ describe('isSameChapter', () => {
   test.each([
     ['https://bzmh.org/manga/a/1', 'https://bzmh.org/manga/a/2'],
     ['https://bzmh.org/manga/a/1', 'https://bzmh.org/manga/a/1?page=2'],
+    ['https://bzmh.org/manga/a//1', 'https://bzmh.org/manga/a/1'],
+    ['https://bzmh.org/manga/a/1?next=/', 'https://bzmh.org/manga/a/1?next='],
     ['https://bzmh.org/manga/a/1', 'not a url'],
   ])('%s is not %s', (a, b) => {
     expect(isSameChapter(a, b)).toBe(false);

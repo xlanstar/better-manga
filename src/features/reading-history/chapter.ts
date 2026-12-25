@@ -27,7 +27,7 @@ export function readChapter(
  */
 export function workIdFromHref(href: string | null, base: string): string | null {
   const url = httpUrl(href, base);
-  return (url && new URL(url).pathname.replace(/\/+$/, '')) || null;
+  return (url && trimTrailingSlashes(new URL(url).pathname)) || null;
 }
 
 /**
@@ -45,7 +45,15 @@ export function isSameChapter(a: string, b: string): boolean {
 /** `href`'s path (bar a trailing slash) and query; throws if it isn't a URL. */
 function chapterKey(href: string): string {
   const { pathname, search } = new URL(href);
-  return pathname.replace(/\/+$/, '') + search;
+  return trimTrailingSlashes(pathname) + search;
+}
+
+/**
+ * The lookbehind only lets a match start at the first slash of a run. Without
+ * it, a long run inside the path (the page picks the URL) takes quadratic time.
+ */
+function trimTrailingSlashes(pathname: string): string {
+  return pathname.replace(/(?<!\/)\/+$/, '');
 }
 
 function text(el: Element | null | undefined): string {
