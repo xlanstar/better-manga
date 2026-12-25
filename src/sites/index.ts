@@ -191,5 +191,5 @@ function patternHost(pattern: string): string {
   return pattern
     .replace(/^[^:]+:\/\//, '') // scheme
     .replace(/^\*\./, '') // subdomain wildcard
-    .replace(/\/.*$/, ''); // path
+    .replace(/\/.*/, ''); // path
 }

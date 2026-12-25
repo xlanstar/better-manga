@@ -315,6 +315,8 @@ describe('siteHosts', () => {
     ['http://example.com/reader/*', 'example.com'],
     ['*://m.example.com/', 'm.example.com'],
     ['*://*.m.example.com/a/b/*', 'm.example.com'],
+    ['*://example.com//a//', 'example.com'],
+    ['*://*/*', '*'],
   ])('%s → %s', (pattern, host) => {
     expect(siteHosts(testSite(pattern))).toEqual([host]);
   });
