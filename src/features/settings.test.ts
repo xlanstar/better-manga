@@ -290,7 +290,7 @@ describe('resolveFeatures', () => {
   test('site `false` turns the feature off entirely, whatever the user stored', () => {
     const site: SiteFeatures = { pageKeys: false };
     expect(resolveFeatures(site, {}).pageKeys).toBeNull();
-    expect(resolveFeatures(site, { pageKeys: { enabled: true, ratio: 0.4 } }).pageKeys).toBe(null);
+    expect(resolveFeatures(site, { pageKeys: { enabled: true, ratio: 0.4 } }).pageKeys).toBeNull();
   });
 
   test('user layer overrides site and defaults', () => {
