@@ -86,7 +86,12 @@ export function loadAndWatch(
     .catch(() => EMPTY_SETTINGS)
     .then((loaded) => {
       if (!active) return;
-      onSettings((settings = pending.reduce(mergeStoredSettings, loaded)));
+      onSettings(
+        (settings = pending.reduce<StoredSettings>(
+          (merged, change) => mergeStoredSettings(merged, change),
+          loaded,
+        )),
+      );
     });
   return () => {
     active = false;
