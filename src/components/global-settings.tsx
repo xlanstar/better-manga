@@ -8,10 +8,10 @@ import { FeatureList, type OnLayerChange } from './feature-list';
 export function GlobalSettings({
   global,
   onChange,
-}: {
+}: Readonly<{
   global: UserSettings;
   onChange: OnLayerChange;
-}) {
+}>) {
   return (
     <div className="flex flex-col gap-4">
       <FeatureList layer={global} onChange={onChange} scope={ALL_SITES} />

@@ -2,7 +2,7 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from '@/components/ui/tooltip';
 import { InfoIcon } from 'lucide-react';
 
 /** An info icon showing `description` in a tooltip; safe inside a switch's label. */
-export function InfoTooltip({ description }: { description: string }) {
+export function InfoTooltip({ description }: Readonly<{ description: string }>) {
   return (
     <Tooltip>
       <TooltipTrigger

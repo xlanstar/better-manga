@@ -11,7 +11,7 @@ import { settingsFeatures } from '@/sites/layers';
 import { i18n } from '@/utils/i18n';
 import { FeatureList, type OnLayerChange } from './feature-list';
 
-export type SiteSettingsProps = {
+export type SiteSettingsProps = Readonly<{
   site: Site;
   global: UserSettings;
   /** This site's override layer. */
@@ -19,7 +19,7 @@ export type SiteSettingsProps = {
   disabled: boolean;
   onChange: OnLayerChange;
   onDisabledChange: (disabled: boolean) => void;
-};
+}>;
 
 /** Whether the site's override changes anything over the global layer. */
 export function isSiteCustomised({ site, override, global }: SiteSettingsProps): boolean {
@@ -75,11 +75,11 @@ function SiteHeading({
   site,
   customised,
   disabled,
-}: {
+}: Readonly<{
   site: Site;
   customised?: boolean;
   disabled?: boolean;
-}) {
+}>) {
   return (
     <span className="flex min-w-0 flex-1 flex-col">
       <span className="flex items-center gap-2 text-sm font-semibold">
@@ -110,7 +110,7 @@ function SiteBody({
   disabled,
   customised,
   onChange,
-}: SiteSettingsProps & { customised: boolean }) {
+}: Readonly<SiteSettingsProps & { customised: boolean }>) {
   if (disabled) {
     return (
       <p className="flex items-start gap-2 text-xs text-muted-foreground">

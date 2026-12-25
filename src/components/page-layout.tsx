@@ -6,7 +6,10 @@ import { i18n } from '@/utils/i18n';
 import { LanguageMenu } from './language-menu';
 
 /** Logo, name, version and the language menu; `actions` go after it. */
-export function AppHeader({ className, actions }: { className?: string; actions?: ReactNode }) {
+export function AppHeader({
+  className,
+  actions,
+}: Readonly<{ className?: string; actions?: ReactNode }>) {
   return (
     <header className={className}>
       <img alt="" className="size-7" src={logo} />
@@ -25,11 +28,11 @@ export function Section({
   title,
   description,
   children,
-}: {
+}: Readonly<{
   title: ReactNode;
   description?: ReactNode;
   children: ReactNode;
-}) {
+}>) {
   return (
     <section className="flex flex-col gap-2">
       <div className="flex flex-col px-1">

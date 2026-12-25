@@ -31,7 +31,7 @@ const PAGE_SIZE = 50;
  * The popup's latest few entries; clicking one opens its chapter in the
  * current tab. Nothing when the history is empty.
  */
-export function ContinueReading({ history }: { history: readonly HistoryEntry[] }) {
+export function ContinueReading({ history }: Readonly<{ history: readonly HistoryEntry[] }>) {
   // "5 minutes ago" as of opening; the popup is short-lived.
   const [now] = useState(Date.now);
   if (!history.length) return null;
@@ -61,7 +61,7 @@ export function ContinueReading({ history }: { history: readonly HistoryEntry[] 
  * The options page's full history, a page at a time: each entry opens its
  * chapter in a new tab and can be removed; the whole history can be cleared.
  */
-export function ReadingHistory({ history }: { history: readonly HistoryEntry[] }) {
+export function ReadingHistory({ history }: Readonly<{ history: readonly HistoryEntry[] }>) {
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [now] = useState(Date.now);
   const shown = history.slice(0, limit);
@@ -152,7 +152,7 @@ function ClearHistoryButton() {
 }
 
 /** The work, then the chapter, site and when it was read. */
-function EntrySummary({ entry, now }: { entry: HistoryEntry; now: number }) {
+function EntrySummary({ entry, now }: Readonly<{ entry: HistoryEntry; now: number }>) {
   const site = sites.find((s) => s.name === entry.site)?.label ?? entry.site;
   const ago = formatTimeAgo(entry.updatedAt, now, i18n.t('lang'));
   return (

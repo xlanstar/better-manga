@@ -70,7 +70,7 @@ export type FeatureStart<Config> = (
  * Props of feature `K`'s options controls, shown below its on/off switch (see
  * `features/controls.ts`).
  */
-export type FeatureOptionsProps<K extends FeatureId> = {
+export type FeatureOptionsProps<K extends FeatureId> = Readonly<{
   /** Effective settings. */
   value: FeatureResolvedConfig<K>;
   /** What `value` would be without the layer being edited. */
@@ -80,4 +80,4 @@ export type FeatureOptionsProps<K extends FeatureId> = {
    * while dragging a slider).
    */
   onChange: (patch: FeatureOptions<K>, persist: boolean) => void;
-};
+}>;

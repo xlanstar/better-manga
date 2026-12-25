@@ -15,7 +15,7 @@ export function OptionSlider({
   formatEnd = format,
   disabled,
   onChange,
-}: {
+}: Readonly<{
   label: string;
   value: number;
   /** What the value would be without the layer being edited. */
@@ -27,7 +27,7 @@ export function OptionSlider({
   disabled?: boolean;
   /** `persist: false` while dragging, `true` once let go. */
   onChange: (value: number, persist: boolean) => void;
-}) {
+}>) {
   // Snapped as `sanitizeOptions` does, so the stored value is free of float
   // noise. The coss Slider is typed for ranges too: the first thumb counts.
   const toValue = (v: number | readonly number[]) =>

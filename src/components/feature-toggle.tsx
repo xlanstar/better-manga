@@ -8,12 +8,12 @@ export function FeatureToggle({
   description,
   checked,
   onCheckedChange,
-}: {
+}: Readonly<{
   title: string;
   description: string;
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
-}) {
+}>) {
   return (
     // Same size in the narrow popup as on the options page (Label grows below `sm`).
     <Label className="justify-between gap-4 text-sm sm:text-sm">

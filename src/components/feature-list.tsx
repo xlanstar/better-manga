@@ -32,12 +32,12 @@ export function FeatureList({
   beneath = NONE,
   layer,
   onChange,
-}: {
+}: Readonly<{
   scope: SiteScope;
   beneath?: readonly UserSettings[];
   layer: UserSettings;
   onChange: OnLayerChange;
-}) {
+}>) {
   const resolved = resolveFeatures(scope, ...beneath, layer);
   const defaults = resolveFeatures(scope, ...beneath);
   // `null` = the feature doesn't apply to this site; it gets no controls.
@@ -86,13 +86,13 @@ function FeatureSettings<K extends FeatureId>({
   defaults,
   layer,
   onChange,
-}: {
+}: Readonly<{
   id: K;
   resolved: ResolvedFeatures;
   defaults: ResolvedFeatures;
   layer: UserSettings;
   onChange: OnLayerChange;
-}) {
+}>) {
   const { Options } = featureControls[id];
   const value = resolved[id];
   const defaultValue = defaults[id];

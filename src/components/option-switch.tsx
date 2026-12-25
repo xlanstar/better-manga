@@ -9,13 +9,13 @@ export function OptionSwitch({
   checked,
   disabled,
   onChange,
-}: {
+}: Readonly<{
   label: string;
   description: string;
   checked: boolean;
   disabled?: boolean;
   onChange: (checked: boolean) => void;
-}) {
+}>) {
   return (
     <Label className="justify-between gap-4 text-xs font-normal sm:text-xs">
       <span className="flex items-center gap-2">
