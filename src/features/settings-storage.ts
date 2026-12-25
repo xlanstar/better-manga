@@ -79,19 +79,22 @@ export function loadAndWatch(
   const pending: StoredSettingsChange[] = [];
   const unwatch = watch((change) => {
     if (!active) return;
-    if (!settings) pending.push(change);
-    else onSettings((settings = mergeStoredSettings(settings, change)));
+    if (!settings) {
+      pending.push(change);
+      return;
+    }
+    settings = mergeStoredSettings(settings, change);
+    onSettings(settings);
   });
   void load()
     .catch(() => EMPTY_SETTINGS)
     .then((loaded) => {
       if (!active) return;
-      onSettings(
-        (settings = pending.reduce<StoredSettings>(
-          (merged, change) => mergeStoredSettings(merged, change),
-          loaded,
-        )),
+      settings = pending.reduce<StoredSettings>(
+        (merged, change) => mergeStoredSettings(merged, change),
+        loaded,
       );
+      onSettings(settings);
     });
   return () => {
     active = false;

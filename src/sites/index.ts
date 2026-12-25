@@ -116,7 +116,8 @@ function sitesByHost(): Map<string, Site<SiteName>[]> {
   for (const site of sites) {
     for (const host of siteHosts(site)) index.set(host, [...(index.get(host) ?? []), site]);
   }
-  return (hostIndex = index);
+  hostIndex = index;
+  return index;
 }
 
 /**
