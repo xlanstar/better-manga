@@ -22,27 +22,27 @@
     "postinstall": "wxt prepare"
   },
   "dependencies": {
-    "@base-ui/react": "^1.9.0",
+    "@base-ui/react": "^1.10.0",
     "class-variance-authority": "^0.7.1",
-    "cn": "^0.4.0",
-    "lucide-react": "^1.57.0",
+    "cn": "^0.5.2",
+    "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/react": "^19.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@wxt-dev/i18n": "^0.2.8",
+    "@wxt-dev/i18n": "^0.2.9",
     "@wxt-dev/module-react": "^1.1.5",
-    "bun-types": "1.4.3",
-    "oxfmt": "^0.73.0",
-    "oxlint": "^1.88.0",
-    "playwright": "^1.64.1",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^7.0.2",
-    "web-ext": "^10.7.0",
-    "wxt": "^0.21.4"
+    "bun-types": "1.5.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "playwright": "^1.66.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "web-ext": "^10.10.0",
+    "wxt": "^0.21.5"
   },
   "packageManager": "bun@1.4.3"
 }
